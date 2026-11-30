@@ -1126,6 +1126,37 @@
             flex-grow: 1;
         }
 
+        .system-credits {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .system-credits strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .system-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .system-actions .btn-outline {
+            margin-top: 0;
+            width: 100%;
+        }
+
         /* ─── SKIPER67 CLIP-PATH EXPANDING POPOVER PLAYER ─── */
         .skiper-popover {
             position: fixed;
@@ -1301,6 +1332,114 @@
         .skiper-meta-bar p {
             color: var(--text-secondary);
             font-size: 0.88rem;
+        }
+
+        /* ─── CONFIG SCRIPT MODAL ─── */
+        .config-stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 820px;
+            max-height: 85vh;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(18px) scale(0.97);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .skiper-popover.open .config-stage {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .config-header {
+            padding: 16px 22px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .config-title {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .config-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .config-copy-btn {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .config-copy-btn:hover {
+            border-color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .config-close-inline {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .config-close-inline:hover {
+            background: #ffffff;
+            color: #09090b;
+            transform: rotate(90deg);
+        }
+
+        .config-code-wrap {
+            padding: 20px 24px;
+            overflow: auto;
+            background: var(--bg-primary);
+            flex-grow: 1;
+        }
+
+        .config-code-wrap pre {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            line-height: 1.65;
+            color: #e4e4e7;
+            white-space: pre;
+            tab-size: 4;
         }
 
         /* ─── SERVICES & HIRE ME ─── */
@@ -1805,8 +1944,39 @@
 
             <div class="systems-grid">
 
-                <!-- 1. Turf War -->
+                <!-- 1. Flexible Gun System -->
                 <div class="system-card reveal reveal-delay-1" data-tags="luau combat">
+                    <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/lrz0gklrv0aweqq8btzh5/FLEXIBLE-GUN-SYSTEM.mp4?rlkey=e4te5owbm99y1y27ozn3rvvat&st=hixoa9d1&raw=1', 'Flexible Gun System', 'Flexible gun system with an all-in-one config where you can adjust everything directly inside the script—fire modes (Semi/Auto), spring recoil, scope FOV, leaning, casing ejection, kickback, shake, VFX, animations, and sounds. Made by Me · Animation Made by: discord: slapziee_')">
+                        <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
+                        <video autoplay loop muted playsinline>
+                            <source src="https://www.dropbox.com/scl/fi/lrz0gklrv0aweqq8btzh5/FLEXIBLE-GUN-SYSTEM.mp4?rlkey=e4te5owbm99y1y27ozn3rvvat&st=hixoa9d1&raw=1" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="system-body">
+                        <h3 class="card-title">Flexible Gun System</h3>
+                        <p class="card-text">A fully flexible gun system built around one clean config script—adjust everything from fire modes, recoil, scope FOV, and lean to casing ejection, camera shake, VFX, animations, and sounds.</p>
+                        <div class="system-credits">
+                            <span><strong>Made by Me</strong></span>
+                            <span>Animation Made by: <strong>discord: slapziee_</strong></span>
+                        </div>
+                        <div class="tag-row">
+                            <span class="tag">Luau</span>
+                            <span class="tag">Combat</span>
+                            <span class="tag">Configurable</span>
+                        </div>
+                        <div class="system-actions">
+                            <button class="btn-outline" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/lrz0gklrv0aweqq8btzh5/FLEXIBLE-GUN-SYSTEM.mp4?rlkey=e4te5owbm99y1y27ozn3rvvat&st=hixoa9d1&raw=1', 'Flexible Gun System', 'Flexible gun system with an all-in-one config where you can adjust everything directly inside the script—fire modes (Semi/Auto), spring recoil, scope FOV, leaning, casing ejection, kickback, shake, VFX, animations, and sounds. Made by Me · Animation Made by: discord: slapziee_')">
+                                Watch Showcase
+                            </button>
+                            <button class="btn-outline" onclick="openConfigModal()">
+                                <i class="fa-solid fa-code"></i> View Config Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Turf War -->
+                <div class="system-card reveal reveal-delay-2" data-tags="luau combat">
                     <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/q0bjn2qk33nejivls7siu/Turf-war.-color-control-map-n-script.mp4?rlkey=wk3bikpitx9wz6vjel2qigew2&raw=1', 'Turf War - Color Control Map', 'Dynamic territory control system updating zone colors and map state in real time as teams capture sectors.')">
                         <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
                         <video autoplay loop muted playsinline>
@@ -1826,8 +1996,8 @@
                     </div>
                 </div>
 
-                <!-- 2. GoogleDataSave -->
-                <div class="system-card reveal reveal-delay-2" data-tags="luau backend">
+                <!-- 3. GoogleDataSave -->
+                <div class="system-card reveal reveal-delay-3" data-tags="luau backend">
                     <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/bjdkmltiiy0htkfk4dcbx/ROBLOX-DATA-SAVE.mp4?rlkey=lwgzkucgnb1c66zbo77drhm49&raw=1', 'External Cloud DataSave', 'Flexible external data persistence bridge utilizing HTTP services and cloud APIs to store structured player inventory and progression.')">
                         <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
                         <video autoplay loop muted playsinline>
@@ -1848,8 +2018,8 @@
                     </div>
                 </div>
 
-                <!-- 3. Advanced AI System -->
-                <div class="system-card reveal reveal-delay-3" data-tags="luau ai backend">
+                <!-- 4. Advanced AI System -->
+                <div class="system-card reveal reveal-delay-1" data-tags="luau ai backend">
                     <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/pasodlta4m3ro9hb0qcon/ADVANCED-AI-YSTEM.mp4?rlkey=2tpsuzi5rvvjizj5v9ypldf37&raw=1', 'Conversational AI NPC', 'AI-driven NPC integrated via HTTP bridge with GroqCloud API, featuring contextual memory and a per-player reputation system.')">
                         <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
                         <video autoplay loop muted playsinline>
@@ -1870,8 +2040,8 @@
                     </div>
                 </div>
 
-                <!-- 4. Flexible Combat System -->
-                <div class="system-card reveal reveal-delay-1" data-tags="luau combat">
+                <!-- 5. Flexible Combat System -->
+                <div class="system-card reveal reveal-delay-2" data-tags="luau combat">
                     <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/4whiccs2dvjepytm0a25a/RobloxStudioBeta_jUid0NCNAo.mp4?rlkey=ykujjaj4lem7xaoxl2m65i865&raw=1', 'Modular Melee Combat', 'Combo-driven melee framework with hitbox detection, camera trauma/shake, weapon support, and directional knockbacks.')">
                         <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
                         <video autoplay loop muted playsinline>
@@ -1891,8 +2061,8 @@
                     </div>
                 </div>
 
-                <!-- 5. Admin Announcement System -->
-                <div class="system-card reveal reveal-delay-2" data-tags="luau commissioned backend">
+                <!-- 6. Admin Announcement System -->
+                <div class="system-card reveal reveal-delay-3" data-tags="luau commissioned backend">
                     <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/gs2qy2hvs011yvcbdjxto/Discord_NWEP0Qbvwy.mp4?rlkey=ypvweux0frqouvpb7m50qojb9&raw=1', 'Admin Broadcast System', 'Commissioned global server announcement system enabling authorized admins to push styled, animated alerts to all active clients.')">
                         <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
                         <video autoplay loop muted playsinline>
@@ -1912,8 +2082,8 @@
                     </div>
                 </div>
 
-                <!-- 6. Target Locking System -->
-                <div class="system-card reveal reveal-delay-3" data-tags="luau combat">
+                <!-- 7. Target Locking System -->
+                <div class="system-card reveal reveal-delay-1" data-tags="luau combat">
                     <div class="skiper-thumb" onclick="openSkiperPlayer('https://www.dropbox.com/scl/fi/rwltfah1or3nopw9usbtx/PRESS-F-TO-LOCK-IN.mp4?rlkey=x1yjmnoym7omwmxvwqmdpiuyb&raw=1', 'Universal Target Lock', 'Smooth camera target-locking framework capable of tracking players, NPCs, or world objects with custom viewport UI.')">
                         <div class="skiper-cursor-pill"><i class="fa-solid fa-play"></i> Play</div>
                         <video autoplay loop muted playsinline>
@@ -2044,6 +2214,134 @@
                     <h3 id="skiperTitle">System Title</h3>
                     <p id="skiperDesc">System description</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── GUN CONFIG SCRIPT POPOVER ─── -->
+    <div class="skiper-popover" id="configPopover">
+        <div class="skiper-backdrop" onclick="closeConfigModal()"></div>
+
+        <div class="config-stage">
+            <div class="config-header">
+                <span class="config-title"><i class="fa-solid fa-file-code"></i> GunConfig.lua</span>
+                <div class="config-header-actions">
+                    <button class="config-copy-btn" id="copyConfigBtn" onclick="copyConfigScript()">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                    <button class="config-close-inline" onclick="closeConfigModal()" title="Close">
+                        <i class="fa-solid fa-plus" style="transform: rotate(45deg);"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="config-code-wrap">
+<pre><code id="gunConfigCode">local GunConfig = {
+	GunName = "M14",
+	FireMode = "Semi",
+	FireModes = { "Semi", "Auto" },
+	MagSize = 30,
+	Damage = 25,
+	FireRate = 0.15,
+	HeadshotMultiplier = 1.75,
+	MaxRange = 800,          
+	ReloadDuration = 1.5,
+
+	CasingEjection = {
+		Enabled = true,
+		TemplateName = "Bullet",
+		Direction = Vector3.new(1.3, 1.4, -0.35), 
+		MinSpeed = 13,           
+		MaxSpeed = 19,            
+		RandomSpread = 3,         
+		SpinIntensity = 25,     
+		Lifetime = 3.5,          
+	},
+
+	Offset = {
+		Default = Vector3.new(0, 0, 0), 
+		Scoped = Vector3.new(0,0, 0), 
+	},
+
+	Scope = {
+		Enabled = true,
+		ScopedFov = 30,
+		TSpeed = 14,
+	},
+
+	GunKickback = {
+		Enabled = true,
+		Distance = 0.01,      
+		RotationalSnap = 1.5,  
+		Speed = 30           
+	},
+
+	GunShake = { 
+		Enabled = true,
+		Intensity = 0.8,    
+		Decay = 35         
+	},
+
+	Lean = {
+		Enabled = true,
+		MaxAngle = 17,       
+		OffsetDistance = 1.2, 
+		Speed = 12            
+	},
+	
+	VFX = {
+		BulletSpeed = 800,        
+		TracerColor = Color3.fromRGB(255, 200, 110),
+		TracerThickness = 0.5,
+
+		FlashBrightness = 2,
+		FlashDuration = 0.05,
+
+		BurstCounts = {
+			Flash = 1,
+			OverHeat = 2,
+			Smoke = 4,
+		}
+	},
+
+	Animations = {
+		Chamber = "rbxassetid://96761364200062",
+		Shoot = "rbxassetid://87461012044337",
+		Reload = "rbxassetid://88032044852070",
+		ScopeIn = "rbxassetid://91290048412598",
+		ScopeOut = "rbxassetid://72974635029439",
+	},
+
+	Sounds = {
+		Shoot = "rbxassetid://101521973716986",
+		ChamberSuccess = "rbxassetid://108534128707951",
+		ChamberFail = "rbxassetid://93550109001128",
+		Reload = "rbxassetid://131358994167626"
+	},
+
+	Recoil = {
+		Strength = 20,
+		Stiffness = 25,
+		Damping = 0.85,
+		UpwardTendency = 1.6,
+		HorizontalTendency = 1.5,
+		Variation = 1.2
+	},
+
+	SwayAmount = 0.08,
+	SwaySpeed = 0.15,
+
+	IdleShake = {
+		Speed = 1.5,
+		Intensity = 1.5
+	},
+
+	ShootShake = {
+		Intensity = 1,
+		Decay = 25
+	}
+}
+
+return GunConfig</code></pre>
             </div>
         </div>
     </div>
@@ -2460,6 +2758,30 @@
             scPlayBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
         });
 
+        // ─── CONFIG SCRIPT MODAL LOGIC ───
+        const configPopover = document.getElementById('configPopover');
+        const copyConfigBtn = document.getElementById('copyConfigBtn');
+
+        function openConfigModal() {
+            configPopover.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeConfigModal() {
+            configPopover.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function copyConfigScript() {
+            const code = document.getElementById('gunConfigCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                copyConfigBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+                setTimeout(() => {
+                    copyConfigBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+                }, 1800);
+            });
+        }
+
         // ─── SYSTEM CATEGORY FILTER ───
         function filterSystems(category, btnElement) {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
@@ -2480,6 +2802,7 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (skiperPopover.classList.contains('open')) closeSkiperPlayer();
+                if (configPopover.classList.contains('open')) closeConfigModal();
                 if (nikeOverlay.classList.contains('open')) closeNikeMenu();
             }
         });
